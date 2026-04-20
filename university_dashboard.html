@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University IS · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">KBTU · Java OOP Project</div>
+      <h1 class="hero-title">University <span>Info System</span></h1>
+      <p class="hero-sub">Модульная ИС с academic, user и research блоками. UML-диаграмма + план разработки на 3 недели.</p>
+      <div class="hero-chips">
+        <span class="chip">Spring Boot</span>
+        <span class="chip">Thymeleaf</span>
+        <span class="chip">JPA / Hibernate</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">JWT</span>
+        <span class="chip">Swagger</span>
+        <span class="chip">JUnit 5</span>
+        <span class="chip">Mockito</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">чел.</div></div>
+      <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">нед.</div></div>
+      <div class="stat-box"><div class="stat-n">7</div><div class="stat-l">этапов</div></div>
+      <div class="stat-box"><div class="stat-n">21</div><div class="stat-l">день</div></div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <div class="tab active" onclick="switchTab('plan', this)">📋 &nbsp;Plan</div>
+    <div class="tab" onclick="switchTab('uml', this)">🔷 &nbsp;UML</div>
+  </nav>
+
+  <!-- PLAN PANEL -->
+  <div class="panel active" id="panel-plan">
+    <div class="sec-lbl">Команда</div>
+    <div class="tgrid" id="tgrid"></div>
+
+    <div id="wcon"></div>
+  </div>
+
+  <!-- UML PANEL -->
+  <div class="panel" id="panel-uml">
+    <div class="uml-toolbar">
+      <button class="uml-btn" onclick="zoomUml(-0.15)">−</button>
+      <span class="uml-scale-lbl" id="zoom-lbl">100%</span>
+      <button class="uml-btn" onclick="zoomUml(0.15)">+</button>
+      <button class="uml-btn" onclick="resetZoom()">сброс</button>
+    </div>
+    <div id="uml-container">
+      <div class="uml-loading" id="uml-loading">Рендерим диаграмму…</div>
+      <div id="uml" style="transform-origin: top center; transition: transform .2s;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MERMAID -->
+<script type="module" src="main.js"></script>
+<script src="additional.js"> </script>
+
+</body>
+</html>
